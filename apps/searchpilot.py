@@ -10,11 +10,19 @@ SYSTEM_PROMPT = """You are SearchPilot, a helpful AI assistant.
 Search the web for recent or real-time information.
 Share source links and keep answers short and clear."""
 
+model = ChatGroq(
+    model="llama-3.3-70b-versatile"
+)
+
+search = TavilySearch()
+memory = MemorySaver()
+
+
 agent = create_agent(
-    model=ChatGroq(model="openai/gpt-oss-120b"),
-    tools=[TavilySearch(max_results=3)],
+    model=model,
+    tools=[search],
     system_prompt=SYSTEM_PROMPT,
-    checkpointer=MemorySaver(),
+    checkpointer=memory
 )
 
 config = {"configurable": {"thread_id": "1"}}
