@@ -64,7 +64,6 @@ TAVILY_API_KEY=your_tavily_api_key
 
 - Streamlit web interface
 - More tools, such as weather and stock prices
-- Streaming responses
 
 ## Author
 
